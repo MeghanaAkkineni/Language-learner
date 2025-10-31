@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Learnova - Language Learner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">🌸 Learnova</div>
+    <ul class="nav-links">
+      <li class="dropdown">
+        <button class="dropbtn">🌍 Language ▾</button>
+        <ul class="dropdown-menu">
+          <li onclick="switchLanguage('Korean')">🇰🇷 Korean</li>
+          <li onclick="switchLanguage('Japanese')">🇯🇵 Japanese</li>
+          <li onclick="switchLanguage('Chinese')">🇨🇳 Chinese</li>
+          <li onclick="switchLanguage('French')">🇫🇷 French</li>
+          <li onclick="switchLanguage('Spanish')">🇪🇸 Spanish</li>
+        </ul>
+      </li>
+      <li><button onclick="openHistoryModal()">📚 History</button></li>
+      <li><button onclick="openBadgesModal()">🏅 Badges</button></li>
+      <li><button onclick="logout()">🚪 Logout</button></li>
+    </ul>
+  </nav>
+
+  <main class="container" id="app">
+    <!-- Login -->
+    <section id="loginPage" class="page">
+      <h2>Welcome to Learnova 🌷</h2>
+      <input id="username" type="text" placeholder="Enter your name" />
+      <br />
+      <button onclick="goToLanguage()">Login</button>
+    </section>
+
+    <!-- Language Selection -->
+    <section id="languagePage" class="page" style="display:none;">
+      <h2>Select a Language</h2>
+      <select id="language">
+        <option value="" disabled selected>-- Choose a language --</option>
+        <option value="Korean">🇰🇷 Korean</option>
+        <option value="Japanese">🇯🇵 Japanese</option>
+        <option value="Chinese">🇨🇳 Chinese</option>
+        <option value="French">🇫🇷 French</option>
+        <option value="Spanish">🇪🇸 Spanish</option>
+      </select>
+      <br />
+      <button onclick="goToLevel()">Next</button>
+    </section>
+
+    <!-- Level Selection -->
+    <section id="levelPage" class="page" style="display:none;">
+      <h2>Select Level</h2>
+      <select id="level">
+        <option value="" disabled selected>-- Choose level --</option>
+        <option value="Beginner">Beginner</option>
+        <option value="Intermediate">Intermediate</option>
+        <option value="Advanced">Advanced</option>
+      </select>
+      <br />
+      <button onclick="startLesson()">Start Lesson</button>
+    </section>
+
+    <!-- Lesson Page -->
+    <section id="lessonPage" class="page" style="display:none;">
+      <div class="lesson-header">
+        <h2 id="lessonTitle"></h2>
+        <div class="lesson-meta">
+          <span id="displayUser"></span>
+          <span id="displayLanguage"></span>
+          <span id="displayLevel"></span>
+        </div>
+      </div>
+
+      <div id="lessonContent" class="lesson-card"></div>
+
+      <div class="controls">
+        <button id="nextQBtn" onclick="nextQuestion()">Next</button>
+        <button id="quizBtn" class="quiz-btn" onclick="startQuiz()">Take Quiz</button>
+      </div>
+    </section>
+
+    <!-- Quiz Page -->
+    <section id="quizPage" class="page" style="display:none;">
+      <h2>Quiz Time 🎯</h2>
+      <p id="question"></p>
+      <div id="options" class="options-grid"></div>
+      <p id="score"></p>
+      <button id="nextLessonBtn" style="display:none;" onclick="nextLesson()">Continue to Next Lesson</button>
+    </section>
+  </main>
+
+  <!-- History Modal -->
+  <div id="historyModal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <button class="close" onclick="closeHistoryModal()">✕</button>
+      <h3>📚 Learning History</h3>
+      <ul id="historyList"></ul>
+      <div class="modal-actions">
+        <button onclick="clearHistory()">Clear History</button>
+        <button onclick="closeHistoryModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Badges Modal -->
+  <div id="badgesModal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <button class="close" onclick="closeBadgesModal()">✕</button>
+      <h3>🏅 Badges</h3>
+      <div id="badgeContainer"></div>
+      <div class="modal-actions">
+        <button onclick="clearBadges()">Clear Badges</button>
+        <button onclick="closeBadgesModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
